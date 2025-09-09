@@ -296,45 +296,55 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <Card 
-                key={project.id}
-                className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
-                onMouseEnter={() => setHoveredProject(project.id)}
-                onMouseLeave={() => setHoveredProject(null)}
-              >
-                <div className="relative overflow-hidden rounded-t-lg">
-                  <div className="w-full h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold">
-                    {project.title}
-                  </div>
-                  {hoveredProject === project.id && (
-                    <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
-                      <Button variant="secondary">詳細を見る</Button>
-                    </div>
-                  )}
+          {projects.map((project) => (
+            <Card
+              key={project.id}
+              className="group grid grid-rows-subgrid row-span-4 cursor-pointer transition-all duration-300 hover:shadow-xl hover:-translate-y-2"
+              onMouseEnter={() => setHoveredProject(project.id)}
+              onMouseLeave={() => setHoveredProject(null)}
+            >
+              {/* 1. 画像 */}
+              <div className="relative overflow-hidden rounded-t-lg">
+                <div className="w-full h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center text-white text-2xl font-bold">
+                  {project.title}
                 </div>
-                <CardHeader>
-                  <CardTitle className="text-xl">{project.title}</CardTitle>
-                  <CardDescription>{project.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {project.tech.map((tech) => (
-                      <span 
-                        key={tech}
-                        className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {hoveredProject === project.id && (
+                  <div className="absolute inset-0 bg-black/50 flex items-center justify-center">
+                    <Button variant="secondary">詳細を見る</Button>
                   </div>
-                  <Button variant="outline" className="w-full">
-                    プロジェクト詳細
-                  </Button>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                )}
+              </div>
+
+              {/* 2. ヘッダー */}
+              <CardHeader>
+                <CardTitle className="text-xl">{project.title}</CardTitle>
+                <CardDescription>{project.description}</CardDescription>
+              </CardHeader>
+
+              {/* 3. 本文 */}
+              <CardContent>
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {project.tech.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-3 py-1 bg-blue-100 text-blue-800 text-sm rounded-full"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </CardContent>
+
+              {/* 4. ボタン（最下段に固定） */}
+              <div className="p-4">
+                <Button variant="outline" className="w-full">
+                  プロジェクト詳細
+                </Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+
         </div>
       </section>
 
