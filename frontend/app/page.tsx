@@ -392,21 +392,21 @@ export default function Home() {
                 <span className="text-2xl">📧</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">Email</h3>
-              <p className="opacity-90">kodama@example.com</p>
+              <p className="opacity-90">73darse73@gmail.com</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">📱</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">Phone</h3>
-              <p className="opacity-90">+81 90-1234-5678</p>
+              <p className="opacity-90">+81 80-8351-5040</p>
             </div>
             <div className="text-center">
               <div className="w-16 h-16 bg-white/20 rounded-full flex items-center justify-center mx-auto mb-4">
                 <span className="text-2xl">📍</span>
               </div>
               <h3 className="text-lg font-semibold mb-2">Location</h3>
-              <p className="opacity-90">Tokyo, Japan</p>
+              <p className="opacity-90">Fukuoka, Japan</p>
             </div>
           </div>
 
